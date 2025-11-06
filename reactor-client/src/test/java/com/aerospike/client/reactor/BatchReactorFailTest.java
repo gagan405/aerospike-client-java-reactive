@@ -38,6 +38,7 @@ import com.aerospike.client.reactor.util.Args;
 
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
 import reactor.test.StepVerifier;
 
 public class BatchReactorFailTest extends ReactorFailTest {
@@ -57,7 +58,6 @@ public class BatchReactorFailTest extends ReactorFailTest {
 		sendKeys = new Key[SIZE];
 
 		WritePolicy policy = new WritePolicy();
-		policy.expiration = 2592000;
 
 		Mono.zip(
 				IntStream.range(0, SIZE)
